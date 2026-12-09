@@ -468,6 +468,16 @@ function renderHealth(host){
   });
   host.appendChild(w);
 }
+function renderVendorPipeline(host){
+  var rows=DATA.vendor_pipeline||[]; if(!rows.length)return; // ordered week desc
+  var thisWk=rows[0]||{};
+  var last13=rows.slice(0,13);
+  var apprAvg=last13.reduce(function(a,r){return a+(+r.approved||0);},0)/(last13.length||1);
+  var w=el("div","panel"); w.appendChild(el("h3",null,"Vendor pipeline (weekly)"));
+  w.appendChild(el("div","note","Vendor-partner recruitment funnel by week, from linkedin_outreach. Approved = we said yes in outreach; Enrolled = completed the onboarding form (became a live vendor). The gap between Approved and Enrolled is the drop-off to watch."));
+  var mini=el("div","mini"); [mk(fmt(+thisWk.approved||0),"Approved this wk"),mk(fmt(+thisWk.enrolled||0),"Enrolled this wk"),mk((Math.round(apprAvg*10)/10).toString(),"Approved 13-wk avg")].forEach(function(d){mini.appendChild(d);}); w.appendChild(mini);
+  var s=el("div","scroll"); s.appendChild(table(["Week","Approved","Form sent","Enrolled"],rows.slice(0,12),[{f:"week"},{f:"approved"},{f:"form_sent"},{f:"enrolled"}])); w.appendChild(s); host.appendChild(w);
+}
 function renderVendors(host){
   var rows=(DATA.vendors||[]).filter(function(r){return !/test/i.test(r.company_name||"");}); if(!rows.length)return;
   var active=rows.filter(function(r){return r.is_active;}).length;
@@ -597,6 +607,7 @@ var PANEL_EXPLAIN = {
   "Active members": "Members whose GHL status is Active, by name with the date they became active. Active memberships don’t expire (per Chris) - a member stays active until they choose to cancel, at which point they become Inactive. So there’s no expiration date here. Search by name. Names only, no contact details.",
   "Inactive members": "Members who are no longer active - GHL status Inactive, plus Cancel Membership and Renewal Pending folded in here - by name and the date they went inactive (blank if GHL has none on file). Search by name. Names only, no contact details.",
   "Top campaigns by members": "Campaigns ranked by how many MEMBERS they produced (not just leads) - the real signal of which campaigns drive conversions. “(none)/(unknown)” dominates because source capture is sparse.",
+  "Vendor pipeline (weekly)": "Vendor-partner recruitment funnel by week, from the linkedin_outreach pipeline. Approved = we said yes in outreach that week; Form sent = onboarding form link sent; Enrolled = completed the form and became a live vendor. Approved and enrolled are different stages - the gap between them is the drop-off after approval. Fixes the old scorecard that conflated the two and showed 0.",
   "Vendor partners": "Vendor / service-provider directory from a GHL custom object (ghl_vendor_resources), kept current by a cron. “Specialties” is what they do; “Active” flags whether they’re currently listed. This is the pool Lani and the routing matrix draw from.",
   "Educators & mentors": "Educators and mentors catalog (ghl_educators_mentors), tagged by the topics and investor levels they cover. Cron-synced from GHL.",
   "Education library": "On-demand course / education catalog (ghl_educational_courses) with topic tags and whether membership is required. Cron-synced from GHL.",
@@ -640,7 +651,7 @@ function renderAll(){
   addSection(p,"Events",[renderEvents,renderUpcomingEvents]);
   addSection(p,"Voice agent (Lani)",[renderLani]);
   addSection(p,"Tools & calculators",[renderCalculators]);
-  addSection(p,"GHL catalog (custom objects)",[renderVendors,renderEducators,renderCourses,renderTools]);
+  addSection(p,"GHL catalog (custom objects)",[renderVendorPipeline,renderVendors,renderEducators,renderCourses,renderTools]);
   addSection(p,"Automations",[renderWorkflows]);
   addPanelExplainers();
 }

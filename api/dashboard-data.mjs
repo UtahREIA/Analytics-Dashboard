@@ -189,7 +189,7 @@ export default async function handler(req, res) {
       calc, campaigns, memType, emailTotals, utm, paidAds, roster,
       sms, appts, opps, ga4, emailCampaigns, ga4Pages,
       vendors, educators, courses, tools, coEvents, health, workflows, memberRoster,
-      youtube,
+      youtube, vendorPipeline,
     ] = await Promise.all([
       view('v_funnel'),
       view('v_days_to_member'),
@@ -222,6 +222,8 @@ export default async function handler(req, res) {
       view('v_member_roster?select=full_name,status,membership_type,active_since,expires_on,inactive_since&order=ghl_contact_id.asc&limit=1000'),
       // YouTube lives in the SOCIAL project (with the other social feeds), so read it via socialView.
       socialView('youtube_channel_daily?select=date,channel_title,subscribers,total_views,video_count,views,minutes_watched,subscribers_gained,subscribers_lost,likes,comments,shares&order=date.desc&limit=500'),
+      // Weekly vendor-partner pipeline (approved / form_sent / enrolled) from linkedin_outreach.
+      view('v_vendor_pipeline_weekly?order=week.desc'),
     ]);
 
     // ga4_page_daily grows daily; page past the 1000-row cap (stable order on date+page_path).
@@ -295,6 +297,7 @@ export default async function handler(req, res) {
       workflows: workflows,
       member_roster: memberRows,
       youtube: youtube,
+      vendor_pipeline: vendorPipeline,
     });
   } catch (err) {
     res.status(500).json({ error: String(err) });
