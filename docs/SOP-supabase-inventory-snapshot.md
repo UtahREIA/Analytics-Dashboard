@@ -10,11 +10,10 @@
 ## How it stays up to date
 `api/snapshot-supabase-inventory.js` runs daily (Vercel cron, 07:00 UTC). It reads each project's `public.v_object_inventory` view over REST using that project's service-role key (all three already in Vercel env) and writes one new batch into System Data. No new secrets.
 
-## One-time deploy (after the PR merges)
-1. Apply `sql/inventory/v_object_inventory.sql` to **all three** projects (Main, System Data, Social).
-2. Apply `sql/inventory/v_supabase_inventory_changes.sql` to **System Data** only.
-3. Redeploy so the new cron registers.
-4. Run it once by hand to confirm:
+## One-time deploy
+1. ✅ Done 2026-12-16: `v_object_inventory` applied to all three projects, `v_supabase_inventory_changes` applied to System Data, and a fresh batch seeded (the SQL in `sql/inventory/` is the reproducible copy).
+2. **Remaining:** merge this PR + redeploy so the daily cron registers.
+3. After redeploy, confirm the cron works by hand:
    ```powershell
    $cron = '<CRON_SECRET from Vercel>'
    Invoke-RestMethod -Uri 'https://analytics-dashboard-beta-three.vercel.app/api/snapshot-supabase-inventory' -Headers @{ Authorization = "Bearer $cron" }

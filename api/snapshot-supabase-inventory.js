@@ -20,7 +20,7 @@
 const PROJECTS = [
   {
     ref: 'kttzxjddtkgsitzehiid',
-    label: 'Main (Contact Matching)',
+    label: 'Main (Contact Matching System)',
     url: process.env.SUPABASE_URL || 'https://kttzxjddtkgsitzehiid.supabase.co',
     key: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
   },
@@ -32,7 +32,7 @@ const PROJECTS = [
   },
   {
     ref: 'oeraqcuithvmeyljuzbd',
-    label: 'Social',
+    label: 'Social Media Analytics',
     url: process.env.SOCIAL_SUPABASE_URL || 'https://oeraqcuithvmeyljuzbd.supabase.co',
     key: process.env.SOCIAL_SUPABASE_SERVICE_ROLE_KEY
       || process.env.SUPABASE_SOCIAL_SERVICE_ROLE_KEY
