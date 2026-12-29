@@ -5,6 +5,7 @@
     { "path": "/api/sync-ga4", "schedule": "0 10 * * *" },
     { "path": "/api/sync-youtube", "schedule": "0 11 * * *" },
     { "path": "/api/sync-meta", "schedule": "0 12 * * *" },
+    { "path": "/api/sync-linkedin", "schedule": "0 13 * * *" },
     { "path": "/api/snapshot-supabase-inventory", "schedule": "0 7 * * *" }
   ],
   "functions": {
@@ -14,6 +15,7 @@
     "api/sync-ga4.js": { "maxDuration": 60 },
     "api/sync-youtube.js": { "maxDuration": 60 },
     "api/sync-meta.js": { "maxDuration": 60 },
+    "api/sync-linkedin.js": { "maxDuration": 60 },
     "api/mcp.mjs": { "maxDuration": 30 },
     "api/mcp/[key].mjs": { "maxDuration": 30 },
     "api/mcp-youtube.mjs": { "maxDuration": 30 },
